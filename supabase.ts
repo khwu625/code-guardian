@@ -2,8 +2,8 @@
 import { createClient } from '@supabase/supabase-js';
 
 // These should be updated in a real environment
-const SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+const SUPABASE_URL = 'https://blkmpctbugafhxhpaonq.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJsa21wY3RidWdhZmh4aHBhb25xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1OTk0NjcsImV4cCI6MjA4NzE3NTQ2N30.URUX0Q72P1zLo6XSvnm17FQxo115_MbzxCAxdj0iqmI';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
