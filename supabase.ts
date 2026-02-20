@@ -11,6 +11,7 @@ export interface Registration {
   name: string;
   email: string;
   country: string;
+  password: string;
   status?: string;
 }
 
@@ -34,22 +35,26 @@ export async function registerUser(data: Registration) {
     return { data: { status: 'pending' }, error: null, exists: false };
   }
 
-  // Check if email exists
-  const { data: existing, error: checkError } = await supabase
-    .from('registrations')
-    .select('status')
-    .eq('email', data.email)
-    .single();
+  // Sign up via Supabase Auth
+  const { data: authData, error: authError } = await supabase.auth.signUp({
+    email: data.email,
+    password: data.password,
+    options: {
+      data: {
+        name: data.name,
+        country: data.country,
+      },
+    },
+  });
 
-  if (existing) {
-    return { data: existing, error: null, exists: true };
+  if (authError) {
+    if (authError.message.toLowerCase().includes('already registered')) {
+      return { data: null, error: null, exists: true };
+    }
+    return { data: null, error: authError, exists: false };
   }
 
-  if (checkError && checkError.code !== 'PGRST116') { // PGRST116 means not found
-    return { data: null, error: checkError, exists: false };
-  }
-
-  // Insert new registration
+  // Also store in registrations table
   const { data: inserted, error: insertError } = await supabase
     .from('registrations')
     .insert([
@@ -63,5 +68,5 @@ export async function registerUser(data: Registration) {
     .select()
     .single();
 
-  return { data: inserted, error: insertError, exists: false };
+  return { data: inserted ?? authData, error: insertError, exists: false };
 }

@@ -1,17 +1,17 @@
 
 import React, { useState } from 'react';
-import { Mail, User, Globe, CheckCircle, ShieldCheck, Loader2, ArrowRight } from 'lucide-react';
+import { Mail, User, Globe, CheckCircle, ShieldCheck, Loader2, ArrowRight, Lock } from 'lucide-react';
 import { registerUser } from '../supabase';
 import { RegistrationStatus } from '../types';
 
 const RegistrationForm: React.FC = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', country: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', country: '', password: '' });
   const [status, setStatus] = useState<RegistrationStatus>(RegistrationStatus.IDLE);
   const [errorMsg, setErrorMsg] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.country) {
+    if (!formData.name || !formData.email || !formData.country || !formData.password) {
       setErrorMsg('Required.');
       return;
     }
@@ -36,7 +36,7 @@ const RegistrationForm: React.FC = () => {
 
   const handleReturn = () => {
     setStatus(RegistrationStatus.IDLE);
-    setFormData({ name: '', email: '', country: '' });
+    setFormData({ name: '', email: '', country: '', password: '' });
     setErrorMsg('');
   };
 
@@ -106,6 +106,18 @@ const RegistrationForm: React.FC = () => {
             className="w-full bg-slate-950/40 border border-slate-800 rounded-xl pl-12 pr-4 py-4 text-slate-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/10 transition-all placeholder:text-slate-600"
             value={formData.email}
             onChange={(e) => setFormData({...formData, email: e.target.value})}
+          />
+        </div>
+
+        <div className="relative">
+          <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500 transition-colors" />
+          <input 
+            type="password" 
+            required
+            placeholder="Password"
+            className="w-full bg-slate-950/40 border border-slate-800 rounded-xl pl-12 pr-4 py-4 text-slate-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/10 transition-all placeholder:text-slate-600"
+            value={formData.password}
+            onChange={(e) => setFormData({...formData, password: e.target.value})}
           />
         </div>
 
