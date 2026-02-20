@@ -70,3 +70,17 @@ export async function registerUser(data: Registration) {
 
   return { data: inserted ?? authData, error: insertError, exists: false };
 }
+
+export async function checkEmailExists(email: string): Promise<boolean> {
+  const { data } = await supabase
+    .from('registrations')
+    .select('email')
+    .eq('email', email)
+    .single();
+  return !!data;
+}
+
+export async function loginUser(email: string, password: string) {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  return { data, error };
+}

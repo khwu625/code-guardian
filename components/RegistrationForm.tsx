@@ -1,13 +1,24 @@
 
 import React, { useState } from 'react';
 import { Mail, User, Globe, CheckCircle, ShieldCheck, Loader2, ArrowRight, Lock } from 'lucide-react';
-import { registerUser } from '../supabase';
+import { registerUser, checkEmailExists } from '../supabase';
 import { RegistrationStatus } from '../types';
 
 const RegistrationForm: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', country: '', password: '' });
   const [status, setStatus] = useState<RegistrationStatus>(RegistrationStatus.IDLE);
   const [errorMsg, setErrorMsg] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  const handleEmailBlur = async () => {
+    if (!formData.email) return;
+    const exists = await checkEmailExists(formData.email);
+    if (exists) {
+      setEmailError('This email is already registered.');
+    } else {
+      setEmailError('');
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -15,6 +26,7 @@ const RegistrationForm: React.FC = () => {
       setErrorMsg('Required.');
       return;
     }
+    if (emailError) return;
 
     setStatus(RegistrationStatus.LOADING);
     try {
@@ -103,10 +115,14 @@ const RegistrationForm: React.FC = () => {
             type="email" 
             required
             placeholder="Email Address"
-            className="w-full bg-slate-950/40 border border-slate-800 rounded-xl pl-12 pr-4 py-4 text-slate-200 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/10 transition-all placeholder:text-slate-600"
+            className={`w-full bg-slate-950/40 border rounded-xl pl-12 pr-4 py-4 text-slate-200 focus:outline-none focus:ring-1 transition-all placeholder:text-slate-600 ${emailError ? 'border-red-500/70 focus:border-red-500/70 focus:ring-red-500/10' : 'border-slate-800 focus:border-orange-500/50 focus:ring-orange-500/10'}`}
             value={formData.email}
-            onChange={(e) => setFormData({...formData, email: e.target.value})}
+            onChange={(e) => { setFormData({...formData, email: e.target.value}); setEmailError(''); }}
+            onBlur={handleEmailBlur}
           />
+          {emailError && (
+            <p className="text-red-400 text-[10px] font-bold uppercase tracking-widest mt-2">{emailError}</p>
+          )}
         </div>
 
         <div className="relative">
