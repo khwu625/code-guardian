@@ -1,0 +1,5 @@
+{
+  "name": "CodeGuardian",
+  "description": "CodeGuardian is an AI-powered code security and cleanup agent that audits, secures, and refactors entire codebases with a single click. It detects vulnerabilities, removes duplicate code, and simplifies structures to help developers ship cleaner, safer software.",
+  "requestFramePermissions": []
+}
