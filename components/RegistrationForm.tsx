@@ -46,12 +46,12 @@ const RegistrationForm: React.FC = () => {
         <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
           <CheckCircle className="w-10 h-10 text-green-500" />
         </div>
-        <h3 className="text-2xl font-bold text-white mb-4">Sign up Received!</h3>
+        <h3 className="text-2xl font-bold text-white mb-4">Thank You for Joining!</h3>
         <p className="text-slate-400 mb-6 leading-relaxed">
-          High demand detected.
+          We truly appreciate your interest in CodeGuardian.
         </p>
         <p className="text-slate-400 mb-8 leading-relaxed">
-          We will notify you via email.
+          Due to incredibly high demand, we're onboarding users in waves. We'll reach out to you very soon — stay tuned!
         </p>
         <button 
           onClick={handleReturn}
