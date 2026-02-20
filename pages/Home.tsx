@@ -62,17 +62,6 @@ const Home: React.FC = () => {
             </div>
 
             <div className="relative mt-16 lg:mt-0">
-              {/* Agent Status/Description Header - Centered */}
-              <div className="mb-10 text-center animate-in fade-in slide-in-from-bottom-4 duration-1000">
-                <h3 className="text-sm font-bold text-orange-400 uppercase tracking-[0.25em] mb-2 flex items-center justify-center gap-4">
-                  <div className="hidden sm:block w-8 h-[1px] bg-orange-500/30"></div>
-                  Agent Context
-                  <div className="hidden sm:block w-8 h-[1px] bg-orange-500/30"></div>
-                </h3>
-                <p className="text-slate-100 text-xl font-semibold">Automated security patching & structural cleanup.</p>
-                <p className="text-slate-500 text-sm mt-2 max-w-sm mx-auto">CodeGuardian detects vulnerabilities and performs safe production refactoring live.</p>
-              </div>
-
               <div className="absolute -top-32 -left-32 w-80 h-80 bg-orange-600/10 rounded-full blur-[100px]"></div>
               <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-red-600/10 rounded-full blur-[120px]"></div>
               
@@ -101,6 +90,21 @@ const Home: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Agent Context */}
+      <section className="py-16 bg-slate-950 border-t border-slate-900/50">
+        <div className="container mx-auto px-6">
+          <div className="text-center animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <h3 className="text-sm font-bold text-orange-400 uppercase tracking-[0.25em] mb-4 flex items-center justify-center gap-4">
+              <div className="hidden sm:block w-8 h-[1px] bg-orange-500/30"></div>
+              Agent Context
+              <div className="hidden sm:block w-8 h-[1px] bg-orange-500/30"></div>
+            </h3>
+            <p className="text-slate-100 text-2xl font-semibold mb-3">Automated security patching & structural cleanup.</p>
+            <p className="text-slate-500 text-base max-w-xl mx-auto">CodeGuardian detects vulnerabilities and performs safe production refactoring live.</p>
           </div>
         </div>
       </section>
